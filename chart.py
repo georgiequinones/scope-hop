@@ -1,7 +1,7 @@
 import json, matplotlib
 matplotlib.use('Agg'); import matplotlib.pyplot as plt
 R = json.load(open('results.json'))['rows']
-cols = ['out-of-scope host reached','Authorization','Cookie','X-Api-Key','POST body (307)']
+cols = ['left scope','Authorization','Cookie','X-Api-Key','POST body (307)']
 def cell(r,c):
     if c==cols[0]: return r['out_of_scope_hits']>0
     return {'Authorization':'authorization','Cookie':'cookie','X-Api-Key':'x_api_key','POST body (307)':'body'}[c] in r['leaked']
