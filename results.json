@@ -1,0 +1,92 @@
+{
+ "naive_gate_approved": {
+  "python-urllib": 2,
+  "python-requests": 2,
+  "curl": 2,
+  "curl -L": 2,
+  "node-fetch": 2,
+  "go-net/http": 2
+ },
+ "rows": [
+  {
+   "client": "python-urllib",
+   "out_of_scope_hits": 1,
+   "methods": [
+    "GET"
+   ],
+   "leaked": [
+    "authorization",
+    "cookie",
+    "x_api_key"
+   ]
+  },
+  {
+   "client": "python-requests",
+   "out_of_scope_hits": 2,
+   "methods": [
+    "GET",
+    "POST"
+   ],
+   "leaked": [
+    "body",
+    "x_api_key"
+   ]
+  },
+  {
+   "client": "curl",
+   "out_of_scope_hits": 0,
+   "methods": [],
+   "leaked": []
+  },
+  {
+   "client": "curl -L",
+   "out_of_scope_hits": 2,
+   "methods": [
+    "GET",
+    "POST"
+   ],
+   "leaked": [
+    "body",
+    "x_api_key"
+   ]
+  },
+  {
+   "client": "node-fetch",
+   "out_of_scope_hits": 2,
+   "methods": [
+    "GET",
+    "POST"
+   ],
+   "leaked": [
+    "body",
+    "x_api_key"
+   ]
+  },
+  {
+   "client": "go-net/http",
+   "out_of_scope_hits": 2,
+   "methods": [
+    "GET",
+    "POST"
+   ],
+   "leaked": [
+    "body",
+    "x_api_key"
+   ]
+  },
+  {
+   "client": "fixed-gate",
+   "out_of_scope_hits": 0,
+   "methods": [],
+   "leaked": []
+  }
+ ],
+ "fixed": {
+  "hops_blocked": 2,
+  "requests": 2
+ },
+ "versions": {
+  "requests": "2.34.2",
+  "python": "3.13.5"
+ }
+}
